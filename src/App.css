@@ -1,38 +1,352 @@
-.App {
-  text-align: center;
+/* --- Custom Styles for React-Bootstrap Portfolio --- */
+
+body {
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  scroll-behavior: smooth;
+  background-color: #f6f5f8; /* Set the default background color for the body */
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+/* Gradient Text Effect */
+.gradient-text {
+  background: linear-gradient(
+    135deg,
+    #ffa2ad,
+    #8cabff
+  ); /* Gradient with soft pink and soft blue */
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
+/* Floating Animation */
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-20px);
   }
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+/* Card Hover Effect */
+.hover-scale {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hover-scale:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.175) !important;
+}
+
+/* Section Backgrounds */
+.bg-light-subtle {
+  background-color: #f8f9fa;
+}
+
+/* Hero Section Styling */
+.hero-section {
+  height: 100vh; /* Full viewport height */
   display: flex;
   flex-direction: column;
-  align-items: center;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
+  align-items: center;
+  text-align: center;
+  background-color: #6464640d;
+  /* background: linear-gradient(
+    to bottom right,
+    #f7b6be,
+    #f6f5f8 */
+  /* Gradient background from soft pink to off-white */
+  position: relative;
+  overflow: hidden;
+  padding-top: 70px; /* Adjust based on navbar height */
+  padding-bottom: 0;
+}
+
+/* Decorative Balls */
+.decorative-ball {
+  position: absolute;
+  border-radius: 50%;
+  z-index: 2;
+  opacity: 0.3; /* Make the balls semi-transparent */
+}
+
+.ball-1 {
+  width: 300px;
+  height: 300px;
+  top: 20%;
+  left: 10%;
+  background-color: #b5c7f8; /* Soft Blue for the first ball */
+}
+
+.ball-2 {
+  width: 350px;
+  height: 350px;
+  top: 40%;
+  right: 15%;
+  background-color: #ecc7ea; /* Light Lavender for the second ball */
+}
+
+/* Hero Title Section */
+.hero-title {
+  font-size: 3rem;
+  font-weight: bold;
+  color: #f7b6be; /* Soft Pink for the hero title */
+  margin-bottom: 10px;
+}
+
+/* Hero Description */
+.hero-description {
+  font-size: 1.25rem;
+  color: #4e67ad; /* Soft Blue for description */
+  margin-bottom: 30px;
+}
+
+/* Technologies Section */
+.tech-stack {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  font-size: 2.1rem;
+  margin-bottom: 30px;
+  z-index: 2;
+}
+
+/* Custom badge styles for technologies (no box around it) */
+.badge-tech {
+  padding: 8px 15px;
+  background-color: #f7b6be; /* Soft pink for badges */
+  color: white;
+  border-radius: 20px; /* Rounded corners */
+  font-size: 1rem;
+  transition: transform 0.3s ease, background-color 0.3s ease;
+  z-index: 2;
+}
+
+.badge-tech:hover {
+  transform: scale(1.1); /* Slight scale on hover */
+  background-color: #b5c7f8; /* Change to soft blue on hover */
+}
+
+/* CTA Buttons */
+.cta-buttons a {
+  font-size: 1.1rem;
+  padding: 10px 20px;
+  margin-top: 20px;
+  border-radius: 25px;
+  transition: all 0.3s ease;
+}
+
+.cta-buttons a.btn-primary {
+  background-color: #f7b6be; /* Soft pink for primary button */
   color: white;
 }
 
-.App-link {
-  color: #61dafb;
+.cta-buttons a.btn-outline-secondary {
+  border-color: #f7b6be; /* Soft pink border for secondary button */
+  color: #f7b6be;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+.cta-buttons a:hover {
+  background-color: #b5c7f8; /* Soft blue on hover */
+  color: white;
+}
+
+.cta-buttons a.btn-outline-secondary:hover {
+  background-color: #f7b6be; /* Soft pink on hover */
+  color: white;
+  border-color: #f7b6be;
+}
+
+/* Social Icons Section */
+.social-links a {
+  font-size: 2rem;
+  transition: transform 0.3s ease;
+  color: #f7b6be; /* Soft pink for social icons */
+}
+
+.social-links a:hover {
+  transform: scale(1.2); /* Scale up social icons on hover */
+  color: #b5c7f8; /* Soft blue on hover */
+}
+
+/* Card Hover Effect */
+.card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1); /* Add shadow to make the card pop */
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Change the text color of the card header on hover */
+.card:hover .card-header h3 {
+  color: #000000; /* Black color for the text */
+}
+
+/* Text for Card Header */
+.card-header h3 {
+  color: #000000;
+}
+
+/* Tech Badge on Card */
+.tech-stack .badge-tech {
+  background-color: #f7b6be; /* Soft pink color for badges */
+  transition: transform 0.3s ease;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 90px; /* Fixed width */
+  height: 50px; /* Fixed height */
+  font-size: 1rem; /* Adjust text size */
+  border-radius: 25px; /* Rounded corners */
+  padding: 0 10px;
+  transition: all 0.3s ease;
+}
+
+/* Optional: Remove padding/margin around the entire container */
+.container {
+  padding: 0 15px; /* Adjust based on your design preference */
+}
+
+/* --- Custom Styles for Contact Section --- */
+
+/* Contact Section */
+.contact-section {
+  background-color: #f6f5f8; /* Light background */
+  padding: 80px 0; /* Add padding to top and bottom */
+}
+
+.contact-section .container {
+  max-width: 900px; /* Make sure the form stays centered */
+}
+
+/* Section Header */
+.contact-section .text-center {
+  margin-bottom: 40px;
+}
+
+.contact-section h2 {
+  font-size: 3rem; /* Larger font size */
+  font-weight: bold;
+  color: #2c3e50; /* Dark text for the header */
+}
+
+.contact-section .w-24 {
+  height: 2px;
+  background: linear-gradient(
+    to right,
+    #f7b6be,
+    #b5c7f8
+  ); /* Gradient line under header */
+}
+
+.contact-section p {
+  font-size: 1.25rem;
+  color: #7f8c8d; /* Softer color for text */
+}
+
+/* Contact Form */
+.contact-section form {
+  background-color: #ffffff; /* White background for the form */
+  padding: 40px;
+  border-radius: 20px; /* Rounded corners */
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+.contact-section input,
+.contact-section textarea {
+  width: 100%;
+  padding: 12px 20px;
+  margin: 10px 0;
+  border-radius: 10px; /* Rounded input fields */
+  border: 1px solid #e0e0e0;
+  font-size: 1rem;
+  color: #333;
+  transition: border-color 0.3s ease;
+}
+
+.contact-section input:focus,
+.contact-section textarea:focus {
+  border-color: #b5c7f8;
+  outline: none;
+}
+
+.contact-section textarea {
+  resize: vertical; /* Allow resizing vertically */
+  min-height: 120px;
+}
+
+/* Submit Button */
+.contact-section button[type="submit"] {
+  width: 100%;
+  padding: 15px 20px;
+  background-color: #f7b6be; /* Soft pink */
+  color: #fff;
+  font-size: 1.1rem;
+  border-radius: 25px;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
+
+.contact-section button[type="submit"]:hover {
+  background-color: #b5c7f8; /* Change to soft blue on hover */
+}
+
+.contact-section button[type="submit"]:disabled {
+  background-color: #b0b0b0; /* Disabled state */
+  cursor: not-allowed;
+}
+
+
+
+/* Success Message */
+.contact-section .alert {
+  background-color: #dff2bf;
+  color: #4f8a10;
+  padding: 20px;
+  border-radius: 10px;
+  text-align: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
+
+.contact-section .alert .icon {
+  font-size: 24px;
+  color: #4f8a10;
+}
+
+/* Responsive design for small screens */
+@media (max-width: 768px) {
+  .contact-section .text-center {
+    margin-bottom: 30px;
   }
-  to {
-    transform: rotate(360deg);
+
+  .contact-section h2 {
+    font-size: 2.5rem;
+  }
+
+  .contact-section p {
+    font-size: 1.1rem;
+  }
+
+  .contact-section form {
+    padding: 30px;
+  }
+
+  .contact-section button[type="submit"] {
+    padding: 12px 15px;
+    font-size: 1rem;
   }
 }
